@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visualizza in AR</title>
+
+    <script>
+      // Rileva il dispositivo
+      const isApple = /iPhone|iPad|Mac/i.test(navigator.userAgent);
+
+      // Link diretti ai tuoi file su Google Drive
+      const linkUSDZ = "https://drive.google.com/uc?export=download&id=1sMHS6lZ6u0mJQcVWRYqWToI09xJ4WPnJ";
+      const linkGLB = "https://drive.google.com/uc?export=download&id=18dhieudwOrI5x68lLwIYI56xNMPnLaO3";
+
+      if (isApple) {
+        // Dispositivi Apple → Quick Look (AR)
+        window.location.href = linkUSDZ;
+      } else {
+        // Dispositivi Android → Google Scene Viewer
+        window.location.href =
+          "intent://arvr.google.com/scene-viewer/1.0?file=" +
+          encodeURIComponent(linkGLB) +
+          "#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;end;";
+      }
+    </script>
+  </head>
+
+  <body style="background-color: black; color: white; display: flex; align-items: center; justify-content: center; height: 100vh;">
+    <p>Caricamento AR...</p>
+  </body>
+</html>
